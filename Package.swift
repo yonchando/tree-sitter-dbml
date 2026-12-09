@@ -9,16 +9,16 @@ if FileManager.default.fileExists(atPath: "src/scanner.c") {
 }
 
 let package = Package(
-    name: "TreeSitterTreeSitterHttp",
+    name: "TreeSitterDbml",
     products: [
-        .library(name: "TreeSitterTreeSitterHttp", targets: ["TreeSitterTreeSitterHttp"]),
+        .library(name: "TreeSitterDbml", targets: ["TreeSitterDbml"]),
     ],
     dependencies: [
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", from: "0.8.0"),
     ],
     targets: [
         .target(
-            name: "TreeSitterTreeSitterHttp",
+            name: "TreeSitterDbml",
             dependencies: [],
             path: ".",
             sources: sources,
@@ -29,12 +29,12 @@ let package = Package(
             cSettings: [.headerSearchPath("src")]
         ),
         .testTarget(
-            name: "TreeSitterTreeSitterHttpTests",
+            name: "TreeSitterDbmlTests",
             dependencies: [
                 "SwiftTreeSitter",
-                "TreeSitterTreeSitterHttp",
+                "TreeSitterDbml",
             ],
-            path: "bindings/swift/TreeSitterTreeSitterHttpTests"
+            path: "bindings/swift/TreeSitterDbmlTests"
         )
     ],
     cLanguageStandard: .c11

@@ -2,19 +2,22 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "tree_sitter_http",
-      "camelcase": "TreeSitterHttp",
-      "title": "TreeSitterHttp",
-      "scope": "source.tree_sitter_http",
-      "file-types": ["tree_sitter_http"],
-      "injection-regex": "^tree_sitter_http$",
-      "class-name": "TreeSitterTreeSitterHttp"
+      "name": "dbml",
+      "camelcase": "Dbml",
+      "title": "DBML",
+      "scope": "source.dbml",
+      "file-types": [
+        "dbml"
+      ],
+      "injection-regex": "^dbml$",
+      "class-name": "TreeSitterDbml",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "Http request for nvim",
+    "description": "DBML (dbdiagram.io) grammar for tree-sitter",
     "authors": [
       {
         "name": "Yon Chando",
@@ -22,7 +25,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/yonchando/tree-sitter-http"
+      "repository": "https://github.com/yonchando/tree-sitter-dbml"
     }
   },
   "bindings": {
@@ -35,4 +38,3 @@
     "zig": false
   }
 }
-

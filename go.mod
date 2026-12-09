@@ -1,4 +1,4 @@
-module github.com/tree-sitter/tree-sitter-tree_sitter_http
+module github.com/yonchando/tree-sitter-dbml
 
 go 1.22
 

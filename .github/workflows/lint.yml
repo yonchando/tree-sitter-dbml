@@ -1,0 +1,38 @@
+name: Lint queries
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - grammar.js
+      - queries/**
+      - .tsqueryrc.json
+  pull_request:
+    paths:
+      - grammar.js
+      - queries/**
+      - .tsqueryrc.json
+
+env:
+  TS_QUERY_LS_VERSION: v3.16.0
+
+jobs:
+  queries:
+    name: ts_query_ls
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+      - name: Build parser
+        run: tree-sitter build -o build/dbml.so
+      - name: Install ts_query_ls
+        run: |
+          curl -fsSL "https://github.com/ribru17/ts_query_ls/releases/download/${TS_QUERY_LS_VERSION}/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Lint queries
+        run: ts_query_ls lint "$PWD/queries"
+      - name: Check queries and formatting
+        run: ts_query_ls check --format "$PWD/queries"

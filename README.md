@@ -1,35 +1,78 @@
-## tree-sitter-dbdiagram
+## tree-sitter-dbml
 
-tree-sitter-dbdiagram is syntax highlighting for dbdiagram.io in neovim
+tree-sitter-dbml is a [tree-sitter](https://tree-sitter.github.io/) grammar for [DBML](https://dbml.dbdiagram.io/) (dbdiagram.io) with syntax highlighting for Neovim.
 
-## Requirement
-- [Tree sitter installation](https://tree-sitter.github.io/tree-sitter/creating-parsers/1-getting-started.html#installation) `tree-sitter-cli` 
-- Neovim 0.11+
+## Requirements
 
-## Install parsers
+- [`tree-sitter` CLI](https://tree-sitter.github.io/tree-sitter/creating-parsers/1-getting-started.html#installation) 0.26.1 or later
+- A C compiler
+- Neovim 0.12+ with [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) `main`, or Neovim 0.11 with nvim-treesitter `master`
 
-[NvimTresitter](https://github.com/nvim-treesitter/nvim-treesitter?tab=readme-ov-file#adding-parsers)
+## Neovim setup
+
+Neovim does not detect a `dbml` filetype yet, so register it first:
 
 ```lua
-local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
-parser_config.dbdiagram = {
-  install_info = {
-    url = "https://github.com/yonchando/tree-sitter-dbdiagram", -- local path or git repo
-    files = {"src/parser.c"}, -- note that some parsers also require src/scanner.c or src/scanner.cc
-    branch = "main", -- default branch in case of git repo if different from master
-    generate_requires_npm = false, -- if stand-alone parser without npm dependencies
-    requires_generate_from_grammar = false, -- if folder contains pre-generated src/parser.c
-  },
-  filetype = "dbdiagram", -- if filetype does not match the parser name
-}
-
-vim.cmd [[
-augroup DBGFiltypeRelated
-  au BufNewFile,BufRead *.dbdiagram set ft=dbdiagram
-augroup END
-]]
+vim.filetype.add({ extension = { dbml = 'dbml' } })
 ```
 
-## Usage
+### nvim-treesitter `main` (Neovim 0.12+)
 
-`:TSInstallFromGrammar dbdiagram`
+```lua
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'TSUpdate',
+  callback = function()
+    require('nvim-treesitter.parsers').dbml = {
+      install_info = {
+        url = 'https://github.com/yonchando/tree-sitter-dbml',
+        queries = 'queries', -- also install the highlight queries
+      },
+    }
+  end,
+})
+
+-- highlighting is not enabled automatically on `main`
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'dbml',
+  callback = function() vim.treesitter.start() end,
+})
+```
+
+Then run `:TSInstall dbml`.
+
+### nvim-treesitter `master` (Neovim 0.11)
+
+```lua
+local parser_config = require('nvim-treesitter.parsers').get_parser_configs()
+parser_config.dbml = {
+  install_info = {
+    url = 'https://github.com/yonchando/tree-sitter-dbml',
+    files = { 'src/parser.c' },
+    branch = 'main',
+  },
+  filetype = 'dbml',
+}
+```
+
+Then run `:TSInstall dbml`. On `master` the queries are not installed with the parser: copy `queries/highlights.scm` to `queries/dbml/highlights.scm` somewhere on your `runtimepath` (for example `~/.config/nvim/queries/dbml/`).
+
+## Development
+
+```sh
+tree-sitter generate             # regenerate src/ from grammar.js (commit src/ with it)
+tree-sitter test                 # run test/corpus
+tree-sitter parse examples/*.dbml
+tree-sitter highlight examples/example.dbml
+```
+
+Queries must use [nvim-treesitter capture names](https://github.com/nvim-treesitter/nvim-treesitter/blob/main/CONTRIBUTING.md). CI checks them with [ts_query_ls](https://github.com/ribru17/ts_query_ls) using `.tsqueryrc.json`. To run the check locally:
+
+```sh
+tree-sitter build -o build/dbml.so
+ts_query_ls lint "$PWD/queries"
+ts_query_ls check --format "$PWD/queries"
+```
+
+## Releases
+
+Pushing a `vX.Y.Z` tag runs the release workflow, which creates a GitHub release with source and Wasm artifacts. Follow semver: patch for fixes that don't affect queries, minor for added nodes, and major for removed or renamed nodes. Bump the version in `tree-sitter.json`, `package.json`, `Cargo.toml` and `pyproject.toml` together.

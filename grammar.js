@@ -1,5 +1,5 @@
 /**
- * @file grammar dbdiagram for nvim
+ * @file DBML (dbdiagram.io) grammar for nvim
  * @author Yon Chando <von.chando@gmail.com>
  * @license MIT
  */

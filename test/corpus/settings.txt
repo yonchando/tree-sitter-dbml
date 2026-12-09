@@ -1,0 +1,143 @@
+================================================================================
+Bare setting
+================================================================================
+
+Table t {
+  id bigint pk
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_key)))))
+
+================================================================================
+Single bracketed setting
+================================================================================
+
+Table t {
+  id bigint [pk]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key))))))
+
+================================================================================
+Setting list
+================================================================================
+
+Table t {
+  id bigint [unique, pk, not null]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key)
+          (setting_key)
+          (setting_key))))))
+
+================================================================================
+Ref setting
+================================================================================
+
+Table t {
+  user_id bigint [ref: > users.id]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key
+            (key_value
+              (key)
+              (separate)
+              (value
+                (table_name
+                  (identifier))
+                (column)))))))))
+
+================================================================================
+Default and note settings
+================================================================================
+
+Table t {
+  status int [default: 1]
+  created_at timestamp [default: `now()`]
+  kind varchar [note: 'kind']
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key
+            (key_value
+              (key)
+              (separate)
+              (value))))))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key
+            (key_value
+              (key)
+              (separate)
+              (value))))))
+    (body
+      (column)
+      (type)
+      (setting
+        (setting_keys
+          (setting_key
+            (key_value
+              (key)
+              (separate)
+              (value))))))))

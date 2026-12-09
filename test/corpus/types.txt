@@ -1,0 +1,79 @@
+================================================================================
+Basic types
+================================================================================
+
+Table t {
+  a bigint
+  b varchar
+  c timestamp
+  d boolean
+  e jsonb
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type))
+    (body
+      (column)
+      (type))
+    (body
+      (column)
+      (type))
+    (body
+      (column)
+      (type))
+    (body
+      (column)
+      (type))))
+
+================================================================================
+Type with length
+================================================================================
+
+Table t {
+  name varchar(255)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type
+        (bracket)
+        (length)
+        (bracket)))))
+
+================================================================================
+Type with precision and scale
+================================================================================
+
+Table t {
+  price decimal(10,2)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (keyword_table)
+    (table_name
+      (identifier))
+    (body
+      (column)
+      (type
+        (bracket)
+        (length)
+        (length)
+        (bracket)))))

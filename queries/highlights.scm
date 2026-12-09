@@ -1,16 +1,59 @@
-(keyword_table) @function.builtin
+; Values are strings by default; nested names below override them
+(value) @string
 
-(table_name) @variable
+(keyword_table) @keyword
 
-(column) @tag
+(keyword) @keyword
 
-(type) @type
+(schema
+  (identifier) @module)
 
-(length) @attribute
+(table_name
+  (identifier) @type)
 
-(key) @function.builtin
+(alias
+  (identifier) @type)
 
-(setting_key) @character
+(column) @variable.member
 
-(bracket) @variable
+(type) @type.builtin
 
+(length) @number
+
+(key) @property
+
+(setting_key
+  [
+    "null"
+    "not null"
+    "unique"
+    "default"
+    "increment"
+    "PK"
+    "pk"
+    "primary key"
+  ] @attribute.builtin)
+
+(value
+  [
+    ">"
+    "<"
+    "-"
+    "<>"
+  ] @operator)
+
+[
+  "{"
+  "}"
+  "["
+  "]"
+] @punctuation.bracket
+
+(bracket) @punctuation.bracket
+
+[
+  "."
+  ","
+] @punctuation.delimiter
+
+(separate) @punctuation.delimiter
