@@ -25,18 +25,20 @@ vim.api.nvim_create_autocmd('User', {
     require('nvim-treesitter.parsers').dbml = {
       install_info = {
         url = 'https://github.com/yonchando/tree-sitter-dbml',
-        queries = 'queries', -- also install the highlight and indent queries
+        queries = 'queries', -- also install the highlight, indent and fold queries
       },
     }
   end,
 })
 
--- highlighting and indentation are not enabled automatically on `main`
+-- highlighting, indentation and folding are not enabled automatically on `main`
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'dbml',
   callback = function()
     vim.treesitter.start()
     vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    vim.wo.foldmethod = 'expr'
+    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
   end,
 })
 ```
@@ -57,7 +59,7 @@ parser_config.dbml = {
 }
 ```
 
-Then run `:TSInstall dbml`. On `master` the queries are not installed with the parser: copy `queries/highlights.scm` and `queries/indents.scm` into `queries/dbml/` somewhere on your `runtimepath` (for example `~/.config/nvim/queries/dbml/`). Indentation is used when `indent = { enable = true }` is set in `require('nvim-treesitter.configs').setup`.
+Then run `:TSInstall dbml`. On `master` the queries are not installed with the parser: copy `queries/highlights.scm`, `queries/indents.scm` and `queries/folds.scm` into `queries/dbml/` somewhere on your `runtimepath` (for example `~/.config/nvim/queries/dbml/`). Indentation is used when `indent = { enable = true }` is set in `require('nvim-treesitter.configs').setup`; for folding, set `foldmethod=expr` and `foldexpr=v:lua.vim.treesitter.foldexpr()`.
 
 ## Development
 
