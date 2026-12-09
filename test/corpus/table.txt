@@ -1,0 +1,155 @@
+================================================================================
+Plain table
+================================================================================
+
+Table users {
+  id int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Table with schema
+================================================================================
+
+Table public.users {
+  id int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Table with alias and settings
+================================================================================
+
+Table core.users as U [headercolor: #3498DB, note: 'Users'] {
+  id int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (identifier)
+    (identifier)
+    (settings
+      (setting
+        (setting_name
+          (identifier))
+        (color))
+      (setting
+        (setting_name
+          (identifier))
+        (string)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Quoted names
+================================================================================
+
+Table "user table" {
+  "full name" varchar
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (quoted_identifier)
+    (column
+      (quoted_identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Case-insensitive keyword
+================================================================================
+
+TABLE t {
+  id int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Columns named like keywords
+================================================================================
+
+Table t {
+  note text
+  records int
+  indexes int
+  checks int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Partial injection
+================================================================================
+
+Table t {
+  id int
+  ~timestamps
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (partial_injection
+      (identifier))))

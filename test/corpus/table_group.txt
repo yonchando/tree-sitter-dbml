@@ -1,0 +1,31 @@
+================================================================================
+Table group
+================================================================================
+
+TableGroup blog [color: #345, note: 'Blog'] {
+  posts
+  core.users
+  Note: 'Group note'
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table_group
+    (identifier)
+    (settings
+      (setting
+        (setting_name
+          (identifier))
+        (color))
+      (setting
+        (setting_name
+          (identifier))
+        (string)))
+    (table_reference
+      (identifier))
+    (table_reference
+      (identifier)
+      (identifier))
+    (note
+      (string))))

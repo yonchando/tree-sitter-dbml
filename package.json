@@ -1,9 +1,17 @@
 {
-    "name": "tree-sitter-dbdiagram",
-    "scripts": {
-        "test": "tree-sitter generate && tree-sitter parse example-file.dbdiagram"
-    },
-    "dependencies": {
-        "tree-sitter-cli": "^0.25.4"
-    }
+  "name": "tree-sitter-dbml",
+  "version": "0.2.0",
+  "description": "DBML (dbdiagram.io) grammar for tree-sitter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yonchando/tree-sitter-dbml.git"
+  },
+  "private": true,
+  "gypfile": false,
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse examples/*.dbml"
+  }
 }

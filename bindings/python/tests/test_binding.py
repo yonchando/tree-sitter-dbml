@@ -1,12 +1,12 @@
 from unittest import TestCase
 
 import tree_sitter
-import tree_sitter_tree_sitter_http
+import tree_sitter_dbml
 
 
 class TestLanguage(TestCase):
     def test_can_load_grammar(self):
         try:
-            tree_sitter.Language(tree_sitter_tree_sitter_http.language())
+            tree_sitter.Language(tree_sitter_dbml.language())
         except Exception:
-            self.fail("Error loading TreeSitterHttp grammar")
+            self.fail("Error loading Dbml grammar")

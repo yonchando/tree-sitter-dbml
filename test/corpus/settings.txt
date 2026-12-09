@@ -1,0 +1,189 @@
+================================================================================
+Single setting
+================================================================================
+
+Table t {
+  id bigint [pk]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier)))))))
+
+================================================================================
+Setting list
+================================================================================
+
+Table t {
+  id bigint [unique, primary key, not null, increment, null]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier)))
+        (setting
+          (setting_name))
+        (setting
+          (setting_name))
+        (setting
+          (setting_name
+            (identifier)))
+        (setting
+          (setting_name
+            (identifier)))))))
+
+================================================================================
+Default values
+================================================================================
+
+Table t {
+  a int [default: 1]
+  b float [default: -1.5]
+  c text [default: 'x']
+  d timestamp [default: `now()`]
+  e bool [default: false]
+  f int [default: null]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (number))))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (number))))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (string))))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (expression))))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (boolean))))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (null))))))
+
+================================================================================
+Note and check settings
+================================================================================
+
+Table t {
+  a int [note: 'It\'s a number', check: `a > 0`]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (string))
+        (setting
+          (setting_name
+            (identifier))
+          (expression))))))
+
+================================================================================
+Inline refs
+================================================================================
+
+Table t {
+  user_id int [ref: > users.id, ref: < core.posts.user_id]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (inline_ref
+            (relation)
+            (ref_endpoint
+              (identifier)
+              (identifier))))
+        (setting
+          (setting_name
+            (identifier))
+          (inline_ref
+            (relation)
+            (ref_endpoint
+              (identifier)
+              (identifier)
+              (identifier))))))))
