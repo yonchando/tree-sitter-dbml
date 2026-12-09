@@ -141,8 +141,7 @@
 (setting_name) @attribute
 
 ((setting_name) @attribute.builtin
-  (#any-of? @attribute.builtin
-    "pk" "PK" "null" "NULL" "unique" "increment" "primary key" "not null"))
+  (#any-of? @attribute.builtin "pk" "PK" "null" "NULL" "unique" "increment" "primary key" "not null"))
 
 ; Operators and punctuation
 (relation) @operator
