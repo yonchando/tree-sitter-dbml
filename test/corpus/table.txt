@@ -10,12 +10,11 @@ Table users {
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type))))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
 
 ================================================================================
 Table with schema
@@ -29,42 +28,18 @@ Table public.users {
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (schema
-        (identifier))
-      (identifier))
-    (body
-      (column)
-      (type))))
-
-================================================================================
-Table with alias
-================================================================================
-
-Table users as U {
-  id int
-}
-
---------------------------------------------------------------------------------
-
-(source_file
-  (table
-    (keyword_table)
-    (table_name
+    (identifier)
+    (identifier)
+    (column
       (identifier)
-      (keyword)
-      (alias
-        (identifier)))
-    (body
-      (column)
-      (type))))
+      (column_type
+        (identifier)))))
 
 ================================================================================
-Table with schema and alias
+Table with alias and settings
 ================================================================================
 
-Table app.users as AU {
+Table core.users as U [headercolor: #3498DB, note: 'Users'] {
   id int
 }
 
@@ -72,27 +47,46 @@ Table app.users as AU {
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (schema
-        (identifier))
+    (identifier)
+    (identifier)
+    (identifier)
+    (settings
+      (setting
+        (setting_name
+          (identifier))
+        (color))
+      (setting
+        (setting_name
+          (identifier))
+        (string)))
+    (column
       (identifier)
-      (keyword)
-      (alias
-        (identifier)))
-    (body
-      (column)
-      (type))))
+      (column_type
+        (identifier)))))
 
 ================================================================================
-Multiple tables
+Quoted names
 ================================================================================
 
-Table a {
-  id int
+Table "user table" {
+  "full name" varchar
 }
 
-Table b {
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (quoted_identifier)
+    (column
+      (quoted_identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Case-insensitive keyword
+================================================================================
+
+TABLE t {
   id int
 }
 
@@ -100,16 +94,62 @@ Table b {
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type)))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Columns named like keywords
+================================================================================
+
+Table t {
+  note text
+  records int
+  indexes int
+  checks int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type))))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
+
+================================================================================
+Partial injection
+================================================================================
+
+Table t {
+  id int
+  ~timestamps
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (partial_injection
+      (identifier))))

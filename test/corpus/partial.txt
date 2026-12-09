@@ -1,0 +1,27 @@
+================================================================================
+Table partial
+================================================================================
+
+TablePartial timestamps [headerColor: #fff] {
+  created_at timestamp [default: `now()`]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table_partial
+    (identifier)
+    (settings
+      (setting
+        (setting_name
+          (identifier))
+        (color)))
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (expression))))))

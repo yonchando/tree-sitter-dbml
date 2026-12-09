@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-dbml",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DBML (dbdiagram.io) grammar for tree-sitter",
   "license": "MIT",
   "repository": {

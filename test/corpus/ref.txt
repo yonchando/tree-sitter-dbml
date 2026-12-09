@@ -1,0 +1,134 @@
+================================================================================
+Short ref
+================================================================================
+
+Ref: posts.user_id > users.id
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ref
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Named short ref with settings
+================================================================================
+
+Ref fk: posts.user_id > core.users.id [delete: cascade, update: no action, color: #79AD51]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ref
+    (identifier)
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (identifier)
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (value_word
+            (identifier)))
+        (setting
+          (setting_name
+            (identifier))
+          (value_word))
+        (setting
+          (setting_name
+            (identifier))
+          (color))))))
+
+================================================================================
+Long ref
+================================================================================
+
+Ref name {
+  posts.id < comments.post_id [delete: set null, inactive]
+  posts.id <> tags.post_id
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ref
+    (identifier)
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (value_word))
+        (setting
+          (setting_name
+            (identifier)))))
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Composite ref
+================================================================================
+
+Ref: a.(x, y) - b.(x, y)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ref
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (column_list
+          (identifier)
+          (identifier)))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (column_list
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Optional relation
+================================================================================
+
+Ref: a.b >? c.d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ref
+    (relationship
+      (ref_endpoint
+        (identifier)
+        (identifier))
+      (relation)
+      (ref_endpoint
+        (identifier)
+        (identifier)))))

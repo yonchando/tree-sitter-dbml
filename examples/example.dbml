@@ -1,24 +1,98 @@
-Table public.products as P  {
-    id bigint pk
+// Example DBML file covering the supported syntax
+/* Block comment
+   spanning lines */
+
+Project ecommerce {
+  database_type: 'PostgreSQL'
+  Note: '''
+    # E-commerce schema
+    It's **markdown**.
+  '''
 }
 
-Table app.users as AU {
-    id int
+Table core.users as U [headercolor: #3498DB, note: 'All users'] {
+  id integer [pk, increment] // inline comment
+  "full name" varchar(255) [not null, note: 'Display name']
+  email varchar [unique, not null]
+  balance decimal(10, 2) [default: 0.00, check: `balance >= 0`]
+  status core.user_status [default: 'active']
+  tags text[]
+  height "double precision" [null]
+  note text
+  created_at timestamp [default: `now()`]
+  is_admin boolean [default: false]
+  deleted_at timestamp [default: null]
+
+  Note: 'Stores user data'
 }
 
-Table user as U {
-    id bigint [unique, pk, not null,ref: < user_role.user_id  ]
-    status int [default: 'end']
-    created_at timestamp [default: `now()`]
-    updated_at timestamp [default: `now()`]
+Table posts {
+  id bigint [primary key]
+  user_id integer [ref: > U.id, not null]
+  title varchar(200)
+  body text [note: 'Content of the post']
+  country varchar
+  booking_date date
+
+  ~timestamps
+
+  indexes {
+    booking_date
+    created_at [name: 'created_at_index', note: 'Date']
+    (country, booking_date) [unique]
+    (`id*2`)
+    (`id*3`, id)
+    booking_date [type: hash]
+    (created_at [desc])
+    (`lower(country)` [desc])
+    (id, country) [pk]
+  }
+
+  checks {
+    `char_length(title) > 3` [name: 'chk_title']
+  }
+
+  Note {
+    'Blog posts'
+  }
+
+  records (id, user_id, title) {
+    1, 1, 'Hello'
+    2, 1, 'It\'s me'
+  }
 }
 
-Table user_role {
-    id bigint [pk]
-    user_id bigint [ref: > U.id, null, default: 'defualt']
+TablePartial timestamps [headerColor: #fff] {
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
 }
 
-Table role {
-    id bigint unique
-    name varchar(255) [unique]
+enum core.user_status as UserStatus {
+  active
+  inactive [note: 'No longer active']
+  "Not Yet Set"
+}
+
+Ref: posts.user_id > core.users.id [delete: cascade, update: no action]
+Ref fk_name: posts.country - countries.code [color: #79AD51]
+Ref: merchant_periods.(merchant_id, country_code) >? merchants.(id, country_code)
+Ref named_block {
+  posts.id < comments.post_id [delete: set null, inactive]
+  posts.id <> tags.post_id
+}
+
+TableGroup blog [color: #345, note: 'Blog tables'] {
+  posts
+  core.users
+  Note: 'Group note'
+}
+
+Note sticky_note [color: none] {
+  'A sticky note'
+}
+
+records core.users(id, email, status) [example] {
+  1, 'a@example.com', user_status.active
+  2, 'b@example.com', null
+  -3, 'c@example.com', `gen()`
 }

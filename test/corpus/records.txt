@@ -1,0 +1,90 @@
+================================================================================
+Records in a table
+================================================================================
+
+Table t {
+  id int
+  records (id, name) {
+    1, 'a'
+    2, 'b'
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (records
+      (column_list
+        (identifier)
+        (identifier))
+      (record_row
+        (number)
+        (string))
+      (record_row
+        (number)
+        (string)))))
+
+================================================================================
+Records in a table without columns
+================================================================================
+
+Table t {
+  id int
+  records {
+    1
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (records
+      (record_row
+        (number)))))
+
+================================================================================
+Top-level records
+================================================================================
+
+records core.users(id, status) [example] {
+  1, status.active
+  -2, null
+  3, `gen()`
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (records
+    (identifier)
+    (identifier)
+    (column_list
+      (identifier)
+      (identifier))
+    (settings
+      (setting
+        (setting_name
+          (identifier))))
+    (record_row
+      (number)
+      (enum_member
+        (identifier)
+        (identifier)))
+    (record_row
+      (number)
+      (null))
+    (record_row
+      (number)
+      (expression))))

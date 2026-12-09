@@ -1,0 +1,58 @@
+================================================================================
+Table notes
+================================================================================
+
+Table t {
+  id int
+  Note: 'one line'
+}
+
+Table u {
+  id int
+  Note {
+    'block'
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (note
+      (string)))
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (note
+      (string))))
+
+================================================================================
+Sticky note
+================================================================================
+
+Note todo [color: none] {
+  '''
+  remember
+  '''
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sticky_note
+    (identifier)
+    (settings
+      (setting
+        (setting_name
+          (identifier))
+        (value_word
+          (identifier))))
+    (multiline_string)))

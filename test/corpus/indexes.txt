@@ -1,0 +1,107 @@
+================================================================================
+Indexes
+================================================================================
+
+Table t {
+  id int
+  indexes {
+    created_at
+    created_at [name: 'idx', note: 'Date']
+    (country, booking_date) [unique]
+    (`id*2`)
+    (`id*3`, id)
+    booking_date [type: hash]
+    (created_at [desc])
+    (`lower(country)` [desc])
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (indexes
+      (index
+        (identifier))
+      (index
+        (identifier)
+        (settings
+          (setting
+            (setting_name
+              (identifier))
+            (string))
+          (setting
+            (setting_name
+              (identifier))
+            (string))))
+      (index
+        (index_columns
+          (identifier)
+          (identifier))
+        (settings
+          (setting
+            (setting_name
+              (identifier)))))
+      (index
+        (index_columns
+          (expression)))
+      (index
+        (index_columns
+          (expression)
+          (identifier)))
+      (index
+        (identifier)
+        (settings
+          (setting
+            (setting_name
+              (identifier))
+            (value_word
+              (identifier)))))
+      (index
+        (index_columns
+          (identifier)
+          (settings
+            (setting
+              (setting_name
+                (identifier))))))
+      (index
+        (index_columns
+          (expression)
+          (settings
+            (setting
+              (setting_name
+                (identifier)))))))))
+
+================================================================================
+Checks
+================================================================================
+
+Table t {
+  id int
+  checks {
+    `id > 0` [name: 'chk_id']
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (checks
+      (check
+        (expression)
+        (settings
+          (setting
+            (setting_name
+              (identifier))
+            (string)))))))

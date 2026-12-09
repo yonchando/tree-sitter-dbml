@@ -1,0 +1,24 @@
+================================================================================
+Line and block comments
+================================================================================
+
+// file comment
+/* block
+   comment */
+Table t { // after brace
+  id int // after column
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (table
+    (identifier)
+    (comment)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (comment)))

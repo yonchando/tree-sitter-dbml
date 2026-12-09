@@ -6,32 +6,25 @@ Table t {
   a bigint
   b varchar
   c timestamp
-  d boolean
-  e jsonb
 }
 
 --------------------------------------------------------------------------------
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type))
-    (body
-      (column)
-      (type))
-    (body
-      (column)
-      (type))
-    (body
-      (column)
-      (type))
-    (body
-      (column)
-      (type))))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))
+    (column
+      (identifier)
+      (column_type
+        (identifier)))))
 
 ================================================================================
 Type with length
@@ -45,35 +38,89 @@ Table t {
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type
-        (bracket)
-        (length)
-        (bracket)))))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)
+        (type_arguments
+          (number))))))
 
 ================================================================================
 Type with precision and scale
 ================================================================================
 
 Table t {
-  price decimal(10,2)
+  price decimal(10, 2)
 }
 
 --------------------------------------------------------------------------------
 
 (source_file
   (table
-    (keyword_table)
-    (table_name
-      (identifier))
-    (body
-      (column)
-      (type
-        (bracket)
-        (length)
-        (length)
-        (bracket)))))
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)
+        (type_arguments
+          (number)
+          (number))))))
+
+================================================================================
+Quoted type
+================================================================================
+
+Table t {
+  h "double precision"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (quoted_identifier)))))
+
+================================================================================
+Schema-qualified enum type
+================================================================================
+
+Table t {
+  s core.status
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Array type
+================================================================================
+
+Table t {
+  tags text[] [not null]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (table
+    (identifier)
+    (column
+      (identifier)
+      (column_type
+        (identifier))
+      (settings
+        (setting
+          (setting_name))))))

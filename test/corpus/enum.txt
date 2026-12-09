@@ -1,0 +1,28 @@
+================================================================================
+Enum
+================================================================================
+
+enum core.status as Status {
+  active
+  inactive [note: 'Gone']
+  "Not Yet Set"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum
+    (identifier)
+    (identifier)
+    (identifier)
+    (enum_value
+      (identifier))
+    (enum_value
+      (identifier)
+      (settings
+        (setting
+          (setting_name
+            (identifier))
+          (string))))
+    (enum_value
+      (quoted_identifier))))
