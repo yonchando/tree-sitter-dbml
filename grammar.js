@@ -228,7 +228,7 @@ module.exports = grammar({
         optional(field("name", $._name)),
         choice(
           seq(":", $.relationship),
-          seq("{", repeat1($.relationship), "}"),
+          seq("{", repeat($.relationship), "}"),
         ),
       ),
 
